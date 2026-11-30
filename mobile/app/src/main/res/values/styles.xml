@@ -116,4 +116,74 @@
         <item name="android:textColorHint">@color/suave</item>
         <item name="android:minHeight">@dimen/altura_botao</item>
     </style>
+
+    <style name="Botao.Apagar" parent="Botao.Secundario">
+        <item name="android:textColor">@color/texto_apagar</item>
+        <item name="strokeColor">@color/texto_apagar</item>
+    </style>
+
+    <style name="Texto.Secao">
+        <item name="android:fontFamily">@font/manrope_extrabold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="Texto.CardTitulo">
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="Texto.Corpo">
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+
+    <style name="Texto.Codigo">
+        <item name="android:fontFamily">@font/dm_mono_regular</item>
+        <item name="android:textColor">@color/codigo_texto</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
+
+    <style name="Texto.Navegacao" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="fontFamily">@font/manrope_semibold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="Texto.NavegacaoAtiva" parent="Texto.Navegacao">
+        <item name="android:fontFamily">@font/manrope_extrabold</item>
+        <item name="fontFamily">@font/manrope_extrabold</item>
+    </style>
+
+    <style name="IndicadorNavegacao" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/verde_claro</item>
+    </style>
+
+    <style name="BarraNavegacao" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@drawable/divisor_topo</item>
+        <item name="backgroundTint">@null</item>
+        <item name="itemIconTint">@color/item_navegacao</item>
+        <item name="itemTextColor">@color/item_navegacao</item>
+        <item name="itemTextAppearanceInactive">@style/Texto.Navegacao</item>
+        <item name="itemTextAppearanceActive">@style/Texto.NavegacaoAtiva</item>
+        <item name="itemActiveIndicatorStyle">@style/IndicadorNavegacao</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="BotaoFlutuante" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">@color/verde_botao</item>
+        <item name="android:textColor">@color/branco</item>
+        <item name="iconTint">@color/branco</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">15sp</item>
+        <item name="shapeAppearanceOverlay">@style/FormaBotaoFlutuante</item>
+    </style>
+
+    <style name="FormaBotaoFlutuante">
+        <item name="cornerSize">16dp</item>
+    </style>
 </resources>

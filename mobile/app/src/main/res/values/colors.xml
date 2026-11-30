@@ -11,4 +11,9 @@
     <color name="fundo">#F8FBF8</color>
     <color name="erro">#B5603F</color>
     <color name="branco">#FFFFFF</color>
+    <color name="codigo_fundo">#1B2A23</color>
+    <color name="codigo_texto">#D7E6DD</color>
+    <color name="codigo_suave">#7F9A8C</color>
+    <color name="codigo_destaque">#F2D16B</color>
+    <color name="aviso_fundo">#1B3A2E</color>
 </resources>

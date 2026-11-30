@@ -42,10 +42,70 @@
     <string name="erro_senha_curta">A senha deve ter pelo menos 8 caracteres.</string>
     <string name="erro_senhas_diferentes">As senhas precisam ser iguais.</string>
 
-    <string name="principal_eyebrow">Você está conectado</string>
-    <string name="principal_titulo">Olá!</string>
-    <string name="principal_pontuacao">Pontuação total: %1$d pts</string>
-    <string name="principal_carregando">Carregando seu perfil…</string>
-    <string name="principal_sair">Sair da conta</string>
     <string name="voltar">Voltar</string>
+
+    <string name="aba_inicio">Início</string>
+    <string name="aba_anotacoes">Anotações</string>
+    <string name="aba_materiais">Materiais</string>
+    <string name="aba_quiz">Quiz</string>
+    <string name="topo_modo_escuro">Modo escuro</string>
+    <string name="topo_modo_claro">Modo claro</string>
+    <string name="topo_abrir_perfil">Abrir perfil</string>
+
+    <string name="inicio_eyebrow">Seu espaço de aprendizado</string>
+    <string name="inicio_titulo">Aprenda Java.</string>
+    <string name="inicio_titulo_destaque">Construa possibilidades.</string>
+    <string name="inicio_subtitulo">Um lugar simples para organizar seus estudos, testar seus conhecimentos e evoluir no seu ritmo.</string>
+    <string name="inicio_codigo_arquivo">●  ●  ●    Welcome.java</string>
+    <string name="inicio_codigo" translatable="false">"public class Welcome {\n  public static void main(String[] args) {\n    System.out.println(\"Olá, Java!\");\n  }\n}"</string>
+    <string name="inicio_codigo_classe" translatable="false">Welcome</string>
+    <string name="inicio_comecar">Começar a estudar  →</string>
+    <string name="inicio_o_que_e_java">O que é Java?</string>
+    <string name="inicio_java_intro"><![CDATA[Criada em 1995 pela Sun Microsystems (hoje mantida pela Oracle), o <b>Java</b> é uma das linguagens mais populares e requisitadas do mundo: de alto nível, fortemente tipada e baseada em <b>Orientação a Objetos</b>.]]></string>
+    <string name="inicio_jvm_titulo"><![CDATA[A Magia da JVM: <i>Escreva uma vez, rode em qualquer lugar</i>]]></string>
+    <string name="inicio_jvm_texto"><![CDATA[O grande diferencial do Java é o conceito de <i>WORA</i> (<i>Write Once, Run Anywhere</i>):]]></string>
+    <string name="inicio_jvm_passos"><![CDATA[<b>1.</b> Você escreve o código-fonte (<tt>.java</tt>).<br><b>2.</b> O compilador traduz para <b>Bytecode</b> (<tt>.class</tt>).<br><b>3.</b> A <b>JVM</b> lê o Bytecode e o executa no sistema operacional.]]></string>
+    <string name="inicio_monte_caminho">Monte seu caminho</string>
+    <string name="caminho_anotacoes_titulo">Faça anotações</string>
+    <string name="caminho_anotacoes_texto">Guarde conceitos, exemplos e ideias importantes.</string>
+    <string name="caminho_anotacoes_acao">Abrir anotações</string>
+    <string name="caminho_materiais_titulo">Explore materiais</string>
+    <string name="caminho_materiais_texto">Escolha um tópico e encontre conteúdos para estudar.</string>
+    <string name="caminho_materiais_acao">Ver materiais</string>
+    <string name="caminho_quiz_titulo">Teste seus conhecimentos</string>
+    <string name="caminho_quiz_texto">Responda perguntas e acompanhe sua evolução.</string>
+    <string name="caminho_quiz_acao">Ir para o quiz</string>
+
+    <string name="anotacoes_eyebrow">Seu caderno</string>
+    <string name="anotacoes_titulo">Anotações</string>
+    <string name="anotacoes_subtitulo">Organize o que você está aprendendo em um só lugar.</string>
+    <string name="anotacoes_vazia_titulo">Suas anotações aparecerão aqui.</string>
+    <string name="anotacoes_vazia_texto">Toque em Nova anotação para começar.</string>
+    <string name="anotacoes_nova">Nova anotação</string>
+    <string name="anotacoes_editar">Editar anotação</string>
+    <string name="anotacoes_rotulo_titulo">Título da anotação</string>
+    <string name="anotacoes_rotulo_conteudo">Conteúdo</string>
+    <string name="anotacoes_dica_titulo">Ex.: Orientação a Objetos</string>
+    <string name="anotacoes_dica_conteudo">Escreva aqui suas ideias sobre Java…</string>
+    <string name="anotacoes_salvar">Salvar anotação</string>
+    <string name="anotacoes_salvando">Salvando…</string>
+    <string name="anotacoes_apagar">Apagar</string>
+    <string name="anotacoes_salva">Anotação salva.</string>
+    <string name="anotacoes_confirmar_titulo">Apagar anotação?</string>
+    <string name="anotacoes_confirmar_texto">Esta ação não pode ser desfeita.</string>
+    <string name="anotacoes_cancelar">Cancelar</string>
+    <string name="anotacoes_erro_titulo">O título da nota é obrigatório.</string>
+    <string name="anotacoes_erro_conteudo">O conteúdo da nota é obrigatório.</string>
+    <string name="tentar_novamente">Tentar novamente</string>
+
+    <string name="materiais_eyebrow">Aprenda por tópicos</string>
+    <string name="materiais_titulo">Materiais</string>
+    <string name="quiz_eyebrow">Pratique</string>
+    <string name="quiz_titulo">Quiz de Java</string>
+    <string name="em_construcao">Esta área está sendo preparada e chega na próxima atualização do app.</string>
+
+    <string name="perfil_barra">Meu perfil</string>
+    <string name="perfil_pontuacao">Pontuação total: %1$d pts</string>
+    <string name="perfil_carregando">Carregando seu perfil…</string>
+    <string name="perfil_sair">Sair da conta</string>
 </resources>

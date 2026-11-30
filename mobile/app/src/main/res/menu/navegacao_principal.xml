@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/aba_inicio"
+        android:icon="@drawable/ic_aba_inicio"
+        android:title="@string/aba_inicio" />
+    <item
+        android:id="@+id/aba_anotacoes"
+        android:icon="@drawable/ic_aba_anotacoes"
+        android:title="@string/aba_anotacoes" />
+    <item
+        android:id="@+id/aba_materiais"
+        android:icon="@drawable/ic_aba_materiais"
+        android:title="@string/aba_materiais" />
+    <item
+        android:id="@+id/aba_quiz"
+        android:icon="@drawable/ic_aba_quiz"
+        android:title="@string/aba_quiz" />
+</menu>

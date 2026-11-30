@@ -47,10 +47,14 @@ app/src/main/java/com/javastudio/app/
 ├── JavaStudioApp.java        sessão, cliente da API e tratamento de sessão expirada
 ├── dados/
 │   ├── SessaoArmazenamento   token JWT e e-mail em SharedPreferences
+│   ├── PreferenciasTema      modo claro/escuro persistente
 │   └── rede/                 Retrofit (ApiService), DTOs, ChamadaApi e mensagens de erro
 └── ui/
     ├── RoteadorActivity      abertura: logado → Principal, senão → Login
     ├── BarrasDoSistema       recuos das barras do sistema (edge-to-edge)
     ├── auth/                 Login, Criar conta, Cadastro concluído e validação
-    └── principal/            tela inicial após o login
+    ├── principal/            shell com top bar e navegação inferior (abas em fragments)
+    ├── inicio/               aba Início
+    ├── anotacoes/            lista de anotações e editor
+    └── perfil/               perfil do usuário
 ```

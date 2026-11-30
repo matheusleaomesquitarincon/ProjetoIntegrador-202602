@@ -4,7 +4,7 @@ Aplicativo Android do Java Studio em **Java + layouts XML**.
 
 - minSdk 26 · compileSdk/targetSdk 37 · Java 17
 - Android Gradle Plugin 9.3 · Gradle 9.5 (wrapper incluído)
-- Material Components 3, Retrofit 3 + OkHttp + Gson
+- Material Components 3, Retrofit 3 + OkHttp + Gson, Markwon (Markdown)
 - Fontes Manrope e DM Mono incluídas em `res/font` (licença SIL Open Font License)
 
 ## Executar
@@ -48,6 +48,7 @@ app/src/main/java/com/javastudio/app/
 ├── dados/
 │   ├── SessaoArmazenamento   token JWT e e-mail em SharedPreferences
 │   ├── PreferenciasTema      modo claro/escuro persistente
+│   ├── Catalogo              tópicos e dificuldades
 │   └── rede/                 Retrofit (ApiService), DTOs, ChamadaApi e mensagens de erro
 └── ui/
     ├── RoteadorActivity      abertura: logado → Principal, senão → Login
@@ -56,5 +57,6 @@ app/src/main/java/com/javastudio/app/
     ├── principal/            shell com top bar e navegação inferior (abas em fragments)
     ├── inicio/               aba Início
     ├── anotacoes/            lista de anotações e editor
+    ├── materiais/            materiais em Markdown e download para a pasta Downloads
     └── perfil/               perfil do usuário
 ```

@@ -1,0 +1,5 @@
+Stack -
+Plataforma: Android Studio; Código: Java, XML;
+Servidor: Spring Boot;
+Banco de dados: PostgreSQL;
+Docker;

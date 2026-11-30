@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: javastudio-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/javastudio}
+    username: ${DB_USUARIO:javastudio}
+    password: ${DB_SENHA:javastudio}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+
+javastudio:
+  jwt:
+    segredo: ${JWT_SEGREDO:segredo-de-desenvolvimento-local-java-studio-2026}
+    expiracao: ${JWT_EXPIRACAO:P7D}
+  cors:
+    origens-permitidas: ${CORS_ORIGENS:http://localhost:5173,http://127.0.0.1:5173}

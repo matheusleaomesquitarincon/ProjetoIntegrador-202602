@@ -1,0 +1,40 @@
+P: Qual é a vantagem de usar @RestControllerAdvice combinado com @ExceptionHandler?
+A: Impede que qualquer requisição HTTP seja processada
+B: Só funciona em aplicações sem banco de dados
+C: Centraliza o tratamento de exceções, evitando try/catch espalhado por todos os controllers
+D: Substitui totalmente o uso de Spring Data JPA
+R: C
+E: @RestControllerAdvice permite interceptar exceções lançadas em qualquer controller da aplicação e traduzi-las em respostas HTTP padronizadas, sem duplicar lógica de tratamento em cada endpoint.
+---
+P: No contexto de autenticação stateless com JWT em APIs REST, como o cliente costuma enviar o token em cada requisição?
+A: No header Authorization, no formato "Bearer <token>"
+B: Em um cookie que expira a cada requisição
+C: Dentro da URL como parâmetro obrigatório de query string
+D: JWT elimina a necessidade de enviar qualquer informação
+R: A
+E: Em APIs stateless com JWT, o cliente faz login uma vez, recebe um token assinado, e passa a enviá-lo no header "Authorization: Bearer <token>" em cada requisição subsequente, sem o servidor manter sessão.
+---
+P: Qual é a principal diferença entre o modelo do Spring MVC tradicional e o Spring WebFlux?
+A: Spring MVC é sempre mais rápido que WebFlux em qualquer cenário
+B: WebFlux elimina totalmente a necessidade de um banco de dados
+C: WebFlux é reativo e não bloqueante, liberando threads durante operações de I/O
+D: WebFlux não pode ser usado para criar endpoints REST
+R: C
+E: No Spring MVC tradicional, cada requisição ocupa uma thread até a resposta ser gerada (modelo bloqueante). O WebFlux usa um modelo reativo baseado em Mono/Flux, liberando a thread durante operações de I/O, útil em cenários de alta concorrência.
+---
+P: O que o endpoint /actuator/health do Spring Boot Actuator indica?
+A: O histórico completo de commits do repositório
+B: A quantidade total de linhas de código do projeto
+C: A lista de todos os usuários cadastrados no sistema
+D: Se a aplicação e suas dependências (como o banco de dados) estão saudáveis
+R: D
+E: O Spring Boot Actuator expõe endpoints de monitoramento prontos, e /actuator/health é usado especificamente para indicar se a aplicação e suas dependências (banco, filas, etc.) estão funcionando corretamente.
+---
+P: Qual é a função do Micrometer em uma aplicação Spring Boot?
+A: Compilar o projeto em tempo de execução
+B: Coletar métricas customizadas e exportá-las para sistemas como Prometheus ou Datadog
+C: Substituir totalmente o Spring Security
+D: Gerenciar exclusivamente a conexão com o banco de dados
+R: B
+E: O Micrometer funciona como uma fachada de coleta de métricas usada internamente pelo Spring Boot, permitindo registrar métricas customizadas (como contadores) e exportá-las para diferentes sistemas de monitoramento.
+---

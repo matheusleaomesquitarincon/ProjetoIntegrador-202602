@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: javastudio-postgres
+    environment:
+      POSTGRES_DB: ${DB_NOME:-javastudio}
+      POSTGRES_USER: ${DB_USUARIO:-javastudio}
+      POSTGRES_PASSWORD: ${DB_SENHA:-javastudio}
+    ports:
+      - "5432:5432"
+    volumes:
+      - javastudio-dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  javastudio-dados:

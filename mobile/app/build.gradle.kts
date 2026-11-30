@@ -40,5 +40,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.okhttp)
+    implementation(libs.markwon.core)
+    implementation(libs.markwon.tabelas)
     testImplementation(libs.junit)
 }

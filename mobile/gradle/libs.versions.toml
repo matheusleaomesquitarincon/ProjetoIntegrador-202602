@@ -6,6 +6,7 @@ constraintlayout = "2.2.1"
 recyclerview = "1.4.0"
 retrofit = "3.0.0"
 okhttp = "4.12.0"
+markwon = "4.6.2"
 junit = "4.13.2"
 
 [libraries]
@@ -16,6 +17,8 @@ recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version
 retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 retrofit-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
+markwon-core = { group = "io.noties.markwon", name = "core", version.ref = "markwon" }
+markwon-tabelas = { group = "io.noties.markwon", name = "ext-tables", version.ref = "markwon" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]

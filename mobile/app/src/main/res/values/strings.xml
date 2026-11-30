@@ -100,6 +100,24 @@
 
     <string name="materiais_eyebrow">Aprenda por tópicos</string>
     <string name="materiais_titulo">Materiais</string>
+    <string name="materiais_subtitulo">Escolha um assunto e um nível para encontrar o material teórico ideal para você.</string>
+    <string name="materiais_rotulo_topico">Tópico da linguagem Java</string>
+    <string name="materiais_rotulo_dificuldade">Dificuldade</string>
+    <string name="materiais_baixar">Baixar Markdown</string>
+    <string name="materiais_baixando">Baixando…</string>
+    <string name="materiais_salvo">Salvo em Downloads/%1$s</string>
+    <string name="materiais_erro_salvar">Não foi possível salvar o arquivo.</string>
+    <string name="materiais_permissao_negada">Permita o acesso ao armazenamento para baixar o material.</string>
+
+    <string name="topico_fundamentos">Fundamentos</string>
+    <string name="topico_orientacao_objetos">Orientação a Objetos</string>
+    <string name="topico_orientacao_objetos_curto">Orient. a Objetos</string>
+    <string name="topico_collections">Collections</string>
+    <string name="topico_excecoes">Exceções</string>
+    <string name="topico_spring">Spring</string>
+    <string name="dificuldade_iniciante">Iniciante</string>
+    <string name="dificuldade_intermediario">Intermediário</string>
+    <string name="dificuldade_avancado">Avançado</string>
     <string name="quiz_eyebrow">Pratique</string>
     <string name="quiz_titulo">Quiz de Java</string>
     <string name="em_construcao">Esta área está sendo preparada e chega na próxima atualização do app.</string>

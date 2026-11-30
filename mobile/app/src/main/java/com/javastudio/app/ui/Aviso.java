@@ -12,7 +12,11 @@ public final class Aviso {
     }
 
     public static void mostrar(View raiz, @StringRes int mensagem, View ancora) {
-        Snackbar aviso = Snackbar.make(raiz, mensagem, Snackbar.LENGTH_SHORT)
+        mostrar(raiz, raiz.getContext().getString(mensagem), ancora);
+    }
+
+    public static void mostrar(View raiz, CharSequence mensagem, View ancora) {
+        Snackbar aviso = Snackbar.make(raiz, mensagem, Snackbar.LENGTH_LONG)
                 .setBackgroundTint(ContextCompat.getColor(raiz.getContext(), R.color.aviso_fundo))
                 .setTextColor(ContextCompat.getColor(raiz.getContext(), R.color.branco));
         if (ancora != null) {

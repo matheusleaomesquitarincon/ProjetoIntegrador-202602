@@ -1,6 +1,7 @@
 package com.javastudio.app.dados.rede;
 
 import java.util.List;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -31,4 +32,10 @@ public interface ApiService {
 
     @DELETE("api/notas/{id}")
     Call<Void> apagarNota(@Path("id") long id);
+
+    @GET("api/materiais/{topico}/{dificuldade}")
+    Call<MaterialResposta> material(@Path("topico") String topico, @Path("dificuldade") String dificuldade);
+
+    @GET("api/materiais/{topico}/{dificuldade}/md")
+    Call<ResponseBody> baixarMaterial(@Path("topico") String topico, @Path("dificuldade") String dificuldade);
 }

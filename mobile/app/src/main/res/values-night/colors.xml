@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tinta">#E4F2E9</color>
+    <color name="suave">#9AB4A5</color>
+    <color name="verde_claro">#263F34</color>
+    <color name="linha">#29463A</color>
+    <color name="superficie">#17241E</color>
+    <color name="fundo">#101814</color>
+    <color name="verde_botao_desabilitado">#2F5A47</color>
+</resources>

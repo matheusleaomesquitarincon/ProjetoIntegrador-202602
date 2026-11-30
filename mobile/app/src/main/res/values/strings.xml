@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Java Studio</string>
+    <string name="marca_inicial">J</string>
+    <string name="marca_java">Java</string>
+    <string name="marca_studio">Studio</string>
+
+    <string name="rotulo_email">E-mail</string>
+    <string name="rotulo_senha">Senha</string>
+    <string name="rotulo_confirmar_senha">Confirmar senha</string>
+    <string name="dica_email">seu@email.com</string>
+    <string name="dica_senha_login">Sua senha</string>
+    <string name="dica_senha_cadastro">Mínimo de 8 caracteres</string>
+    <string name="dica_confirmar_senha">Repita sua senha</string>
+    <string name="ajuda_senha">Use pelo menos 8 caracteres.</string>
+
+    <string name="login_eyebrow">Bem-vindo de volta</string>
+    <string name="login_titulo">Entre para estudar</string>
+    <string name="login_subtitulo">Acesse suas anotações e continue sua jornada em Java.</string>
+    <string name="login_esqueci_senha">Esqueci minha senha · em breve</string>
+    <string name="login_entrar">Entrar</string>
+    <string name="login_entrando">Entrando…</string>
+    <string name="login_sem_conta">Ainda não tem uma conta?</string>
+    <string name="login_criar_cadastro">Criar cadastro</string>
+    <string name="login_preencha">Preencha e-mail e senha.</string>
+    <string name="login_sessao_expirada">Sua sessão expirou. Entre novamente.</string>
+
+    <string name="cadastro_barra">Criar conta</string>
+    <string name="cadastro_eyebrow">Comece sua jornada</string>
+    <string name="cadastro_titulo">Crie sua conta</string>
+    <string name="cadastro_subtitulo">Cadastre-se para guardar seu progresso e suas anotações.</string>
+    <string name="cadastro_criar">Criar conta</string>
+    <string name="cadastro_criando">Criando…</string>
+    <string name="cadastro_ja_tem_conta">Já possui uma conta?</string>
+    <string name="cadastro_voltar_login">Voltar para login</string>
+
+    <string name="concluido_titulo">Cadastro concluído</string>
+    <string name="concluido_texto">Sua conta foi criada. Agora você já pode entrar.</string>
+    <string name="concluido_ir_login">Ir para login</string>
+
+    <string name="erro_email_invalido">Informe um e-mail válido.</string>
+    <string name="erro_senha_curta">A senha deve ter pelo menos 8 caracteres.</string>
+    <string name="erro_senhas_diferentes">As senhas precisam ser iguais.</string>
+
+    <string name="principal_eyebrow">Você está conectado</string>
+    <string name="principal_titulo">Olá!</string>
+    <string name="principal_pontuacao">Pontuação total: %1$d pts</string>
+    <string name="principal_carregando">Carregando seu perfil…</string>
+    <string name="principal_sair">Sair da conta</string>
+    <string name="voltar">Voltar</string>
+</resources>

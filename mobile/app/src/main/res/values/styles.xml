@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Texto">
+        <item name="android:fontFamily">@font/manrope_regular</item>
+        <item name="android:textColor">@color/tinta</item>
+    </style>
+
+    <style name="Texto.Eyebrow">
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textColor">@color/verde</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.16</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Texto.Titulo">
+        <item name="android:fontFamily">@font/manrope_extrabold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:lineSpacingMultiplier">1.05</item>
+    </style>
+
+    <style name="Texto.Subtitulo">
+        <item name="android:textColor">@color/suave</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+    </style>
+
+    <style name="Texto.Rotulo">
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Texto.Erro">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:textColor">@color/erro</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Texto.Mono">
+        <item name="android:fontFamily">@font/dm_mono_medium</item>
+        <item name="android:textColor">@color/verde</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Texto.TituloBarra">
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/tinta</item>
+    </style>
+
+    <style name="Botao" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/altura_botao</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="cornerRadius">@dimen/raio_botao</item>
+    </style>
+
+    <style name="Botao.Primario">
+        <item name="backgroundTint">@color/fundo_botao_primario</item>
+        <item name="android:textColor">@color/branco</item>
+        <item name="elevation">2dp</item>
+    </style>
+
+    <style name="Botao.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/altura_botao</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/verde_botao</item>
+        <item name="cornerRadius">@dimen/raio_botao</item>
+        <item name="strokeColor">@color/verde</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="backgroundTint">@color/superficie</item>
+    </style>
+
+    <style name="Botao.Link" parent="Widget.Material3.Button.TextButton">
+        <item name="android:fontFamily">@font/manrope_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">@color/texto_link</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:minWidth">0dp</item>
+    </style>
+
+    <style name="Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/raio_botao</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/raio_botao</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/raio_botao</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/raio_botao</item>
+        <item name="boxStrokeColor">@color/borda_campo</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxBackgroundColor">@color/superficie</item>
+        <item name="hintEnabled">false</item>
+        <item name="errorTextColor">@color/erro</item>
+        <item name="boxStrokeErrorColor">@color/erro</item>
+        <item name="errorIconDrawable">@null</item>
+        <item name="helperTextTextColor">@color/suave</item>
+        <item name="endIconTint">@color/suave</item>
+    </style>
+
+    <style name="CampoTexto">
+        <item name="android:fontFamily">@font/manrope_medium</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:textColorHint">@color/suave</item>
+        <item name="android:minHeight">@dimen/altura_botao</item>
+    </style>
+</resources>

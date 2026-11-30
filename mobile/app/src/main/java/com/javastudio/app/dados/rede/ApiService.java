@@ -38,4 +38,14 @@ public interface ApiService {
 
     @GET("api/materiais/{topico}/{dificuldade}/md")
     Call<ResponseBody> baixarMaterial(@Path("topico") String topico, @Path("dificuldade") String dificuldade);
+
+    @GET("api/quiz/pontuacao")
+    Call<PontuacaoResposta> pontuacao();
+
+    @GET("api/quiz/{topico}/{dificuldade}")
+    Call<List<PerguntaResposta>> perguntas(@Path("topico") String topico, @Path("dificuldade") String dificuldade);
+
+    @POST("api/quiz/{topico}/{dificuldade}/corrigir")
+    Call<CorrecaoResposta> corrigir(@Path("topico") String topico, @Path("dificuldade") String dificuldade,
+                                    @Body CorrecaoRequisicao requisicao);
 }

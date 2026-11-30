@@ -37,5 +37,6 @@
             android:name=".ui.anotacoes.NotaEditorActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.perfil.PerfilActivity" />
+        <activity android:name=".ui.quiz.QuizActivity" />
     </application>
 </manifest>

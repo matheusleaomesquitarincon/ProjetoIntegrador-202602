@@ -7,4 +7,6 @@
     <color name="superficie">#17241E</color>
     <color name="fundo">#101814</color>
     <color name="verde_botao_desabilitado">#2F5A47</color>
+    <color name="erro_claro">#3A2720</color>
+    <color name="verde_texto">#7CC4A0</color>
 </resources>

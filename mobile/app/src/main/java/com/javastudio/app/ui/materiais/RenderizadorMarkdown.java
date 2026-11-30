@@ -59,7 +59,7 @@ public final class RenderizadorMarkdown {
                                 .codeBlockMargin(12 * densidade)
                                 .codeTextSize(tamanhoCodigo)
                                 .codeBlockTextSize(tamanhoBlocoCodigo)
-                                .linkColor(ContextCompat.getColor(contexto, R.color.verde_botao))
+                                .linkColor(ContextCompat.getColor(contexto, R.color.verde_texto))
                                 .blockQuoteColor(verde)
                                 .listItemColor(verde)
                                 .bulletWidth(5 * densidade)

@@ -14,7 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
-import com.google.android.material.chip.Chip;
 import com.javastudio.app.JavaStudioApp;
 import com.javastudio.app.R;
 import com.javastudio.app.dados.Catalogo;
@@ -23,9 +22,9 @@ import com.javastudio.app.dados.rede.MaterialResposta;
 import com.javastudio.app.dados.rede.RetornoApi;
 import com.javastudio.app.databinding.FragmentMateriaisBinding;
 import com.javastudio.app.ui.Aviso;
+import com.javastudio.app.ui.conteudo.SeletorConteudo;
 import io.noties.markwon.Markwon;
 import java.io.IOException;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import okhttp3.ResponseBody;
@@ -35,10 +34,6 @@ public class MateriaisFragment extends Fragment {
 
     private static final String ESTADO_TOPICO = "topico";
     private static final String ESTADO_DIFICULDADE = "dificuldade";
-    private static final Map<Integer, String> BOTOES_DIFICULDADE = Map.of(
-            R.id.botaoIniciante, "iniciante",
-            R.id.botaoIntermediario, "intermediario",
-            R.id.botaoAvancado, "avancado");
 
     private final ExecutorService gravacao = Executors.newSingleThreadExecutor();
     private final Handler principal = new Handler(Looper.getMainLooper());
@@ -70,8 +65,11 @@ public class MateriaisFragment extends Fragment {
         visao.cabecalho.textoEyebrow.setText(R.string.materiais_eyebrow);
         visao.cabecalho.textoTitulo.setText(R.string.materiais_titulo);
         visao.cabecalho.textoSubtitulo.setText(R.string.materiais_subtitulo);
-        montarTopicos(inflador);
-        montarDificuldades();
+        new SeletorConteudo(visao.seletor, inflador, topico, dificuldade, (novoTopico, novaDificuldade) -> {
+            topico = novoTopico;
+            dificuldade = novaDificuldade;
+            carregar();
+        });
         visao.botaoBaixar.setOnClickListener(clique -> solicitarDownload());
         visao.botaoTentarNovamente.setOnClickListener(clique -> carregar());
         carregar();
@@ -98,44 +96,6 @@ public class MateriaisFragment extends Fragment {
     public void onDestroy() {
         super.onDestroy();
         gravacao.shutdown();
-    }
-
-    private void montarTopicos(LayoutInflater inflador) {
-        for (Catalogo.Topico item : Catalogo.TOPICOS) {
-            Chip chip = (Chip) inflador.inflate(R.layout.chip_topico, visao.grupoTopicos, false);
-            chip.setId(View.generateViewId());
-            chip.setText(item.nome());
-            chip.setTag(item.chave());
-            visao.grupoTopicos.addView(chip);
-            if (item.chave().equals(topico)) {
-                chip.setChecked(true);
-            }
-        }
-        visao.grupoTopicos.setOnCheckedStateChangeListener((grupo, marcados) -> {
-            if (marcados.isEmpty()) {
-                return;
-            }
-            String escolhido = (String) grupo.findViewById(marcados.get(0)).getTag();
-            if (!escolhido.equals(topico)) {
-                topico = escolhido;
-                carregar();
-            }
-        });
-    }
-
-    private void montarDificuldades() {
-        BOTOES_DIFICULDADE.forEach((id, chave) -> {
-            if (chave.equals(dificuldade)) {
-                visao.grupoDificuldade.check(id);
-            }
-        });
-        visao.grupoDificuldade.addOnButtonCheckedListener((grupo, id, marcado) -> {
-            String escolhida = BOTOES_DIFICULDADE.get(id);
-            if (marcado && escolhida != null && !escolhida.equals(dificuldade)) {
-                dificuldade = escolhida;
-                carregar();
-            }
-        });
     }
 
     private void carregar() {

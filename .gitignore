@@ -26,3 +26,6 @@ mobile/local.properties
 mobile/.kotlin/
 *.apk
 *.aab
+
+Stack.txt
+referências/

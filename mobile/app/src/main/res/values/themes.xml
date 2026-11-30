@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.JavaStudio" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verde_botao</item>
+        <item name="colorOnPrimary">@color/branco</item>
+        <item name="colorPrimaryContainer">@color/verde_claro</item>
+        <item name="colorOnPrimaryContainer">@color/tinta</item>
+        <item name="colorSecondary">@color/verde</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/tinta</item>
+        <item name="colorOnSurfaceVariant">@color/suave</item>
+        <item name="colorOutline">@color/linha</item>
+        <item name="colorError">@color/erro</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:textColorPrimary">@color/tinta</item>
+        <item name="android:textColorSecondary">@color/suave</item>
+        <item name="android:fontFamily">@font/manrope</item>
+        <item name="textInputStyle">@style/Campo</item>
+        <item name="materialButtonStyle">@style/Botao.Primario</item>
+    </style>
+
+    <style name="Theme.JavaStudio.Abertura">
+        <item name="android:windowBackground">@drawable/fundo_abertura</item>
+    </style>
+</resources>

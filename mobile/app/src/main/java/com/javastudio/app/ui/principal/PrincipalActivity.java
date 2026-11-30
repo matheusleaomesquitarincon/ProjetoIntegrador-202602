@@ -15,6 +15,7 @@ import com.javastudio.app.ui.EmConstrucaoFragment;
 import com.javastudio.app.ui.TextoExibicao;
 import com.javastudio.app.ui.anotacoes.AnotacoesFragment;
 import com.javastudio.app.ui.inicio.InicioFragment;
+import com.javastudio.app.ui.materiais.MateriaisFragment;
 import com.javastudio.app.ui.perfil.PerfilActivity;
 
 public class PrincipalActivity extends AppCompatActivity implements NavegacaoPrincipal {
@@ -72,7 +73,7 @@ public class PrincipalActivity extends AppCompatActivity implements NavegacaoPri
             return new AnotacoesFragment();
         }
         if (aba == R.id.aba_materiais) {
-            return EmConstrucaoFragment.criar(R.string.materiais_eyebrow, R.string.materiais_titulo);
+            return new MateriaisFragment();
         }
         if (aba == R.id.aba_quiz) {
             return EmConstrucaoFragment.criar(R.string.quiz_eyebrow, R.string.quiz_titulo);

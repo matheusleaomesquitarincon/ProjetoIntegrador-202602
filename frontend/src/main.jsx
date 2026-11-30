@@ -1,11 +1,14 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { marked } from 'marked';
+import { baixarArquivo, requisitar } from './api';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import PrivateRoute from './components/PrivateRoute';
 import Login from './pages/Login';
 import Cadastro from './pages/Cadastro';
 import './styles.css';
+
+const PAGINAS_PROTEGIDAS = ['anotacoes', 'materiais', 'quiz', 'usuario'];
 
 const tabs = [
   { id: 'inicio', label: 'Início', icon: '⌂' },
@@ -22,14 +25,14 @@ function App() {
 
   if (loading) return <div className="auth-loading">Verificando sua sessão...</div>;
   function navigate(target) {
-    if (!user && ['anotacoes', 'quiz', 'usuario'].includes(target)) {
+    if (!user && PAGINAS_PROTEGIDAS.includes(target)) {
       setAuthView('login');
       setActiveTab(target);
       return;
     }
     setActiveTab(target);
   }
-  if (!user && ['anotacoes', 'quiz', 'usuario'].includes(activeTab)) return authView === 'login' ? <Login onCreateAccount={() => setAuthView('cadastro')} /> : <Cadastro onBackToLogin={() => setAuthView('login')} />;
+  if (!user && PAGINAS_PROTEGIDAS.includes(activeTab)) return authView === 'login' ? <Login onCreateAccount={() => setAuthView('cadastro')} /> : <Cadastro onBackToLogin={() => setAuthView('login')} />;
 
   return (
     <div className={darkMode ? 'app dark' : 'app'}>
@@ -67,9 +70,9 @@ function App() {
 
       <main>
         {activeTab === 'inicio' && <Home onNavigate={navigate} />}
-        {activeTab === 'materiais' && <Materials />}
         {user && <PrivateRoute>
           {activeTab === 'anotacoes' && <Notes />}
+          {activeTab === 'materiais' && <Materials />}
           {activeTab === 'quiz' && <Quiz />}
           {activeTab === 'usuario' && <UserSettings darkMode={darkMode} setDarkMode={setDarkMode} user={user} onLogout={logout} />}
         </PrivateRoute>}
@@ -163,13 +166,9 @@ function Notes() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/notas', { credentials: 'include' })
-      .then((response) => {
-        if (!response.ok) throw new Error('Não foi possível carregar as anotações.');
-        return response.json();
-      })
+    requisitar('/api/notas')
       .then(setNotes)
-      .catch(() => setFeedback('Não foi possível conectar ao backend Java.'))
+      .catch((requestError) => setFeedback(requestError.message))
       .finally(() => setLoading(false));
   }, []);
 
@@ -192,20 +191,28 @@ function Notes() {
       setFeedback('Preencha o título e o conteúdo antes de salvar.');
       return;
     }
-    const method = selectedId ? 'PUT' : 'POST';
-    const endpoint = selectedId ? `http://localhost:8080/api/notas/${selectedId}` : 'http://localhost:8080/api/notas';
-    const response = await fetch(endpoint, { method, credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ titulo: title.trim(), conteudo: content.trim() }) });
-    if (!response.ok) { setFeedback('Não foi possível salvar a anotação.'); return; }
-    const savedNote = await response.json();
-    setNotes((currentNotes) => selectedId ? currentNotes.map((note) => note.id === selectedId ? savedNote : note) : [savedNote, ...currentNotes]);
+    const metodo = selectedId ? 'PUT' : 'POST';
+    const caminho = selectedId ? `/api/notas/${selectedId}` : '/api/notas';
+    let savedNote;
+    try {
+      savedNote = await requisitar(caminho, { metodo, corpo: { titulo: title.trim(), conteudo: content.trim() } });
+    } catch (requestError) {
+      setFeedback(requestError.message);
+      return;
+    }
+    setNotes((currentNotes) => [savedNote, ...currentNotes.filter((note) => note.id !== savedNote.id)]);
     setSelectedId(savedNote.id);
     setFeedback('Anotação salva no backend.');
   }
 
   async function deleteNote() {
     if (!selectedId || !window.confirm('Apagar esta anotação?')) return;
-    const response = await fetch(`http://localhost:8080/api/notas/${selectedId}`, { method: 'DELETE', credentials: 'include' });
-    if (!response.ok) { setFeedback('Não foi possível apagar a anotação.'); return; }
+    try {
+      await requisitar(`/api/notas/${selectedId}`, { metodo: 'DELETE' });
+    } catch (requestError) {
+      setFeedback(requestError.message);
+      return;
+    }
     setNotes((currentNotes) => currentNotes.filter((note) => note.id !== selectedId));
     startNewNote();
   }
@@ -223,25 +230,18 @@ function Materials() {
   useEffect(() => {
     setLoading(true);
     setError('');
-    fetch(`http://localhost:8080/api/materiais/${topic}/${difficulty}`, { credentials: 'include' })
-      .then((response) => {
-        if (!response.ok) throw new Error('Material não encontrado.');
-        return response.json();
-      })
+    requisitar(`/api/materiais/${topic}/${difficulty}`)
       .then(setMaterial)
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false));
   }, [topic, difficulty]);
 
   async function downloadMarkdown() {
-    const response = await fetch(`http://localhost:8080/api/materiais/${topic}/${difficulty}/md`, { credentials: 'include' });
-    if (!response.ok) { setError('Não foi possível baixar o material.'); return; }
-    const file = await response.blob();
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(file);
-    link.download = `${topic}-${difficulty}.md`;
-    link.click();
-    URL.revokeObjectURL(link.href);
+    try {
+      await baixarArquivo(`/api/materiais/${topic}/${difficulty}/md`, `${topic}-${difficulty}.md`);
+    } catch (requestError) {
+      setError(requestError.message);
+    }
   }
 
   return <div className="page inner-page"><PageIntro eyebrow="Aprenda por tópicos" title="Materiais" text="Escolha um assunto e um nível para encontrar o material teórico ideal para você." /><section className="materials-panel"><div className="material-fields"><label>Tópico da linguagem Java<select value={topic} onChange={(event) => setTopic(event.target.value)}><option value="fundamentos">Fundamentos</option><option value="orientacao-a-objetos">Orientação a Objetos</option><option value="collections">Collections</option><option value="excecoes">Exceções</option><option value="spring">Spring Boot</option></select></label><label>Dificuldade<select value={difficulty} onChange={(event) => setDifficulty(event.target.value)}><option value="iniciante">Iniciante</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select></label></div>{loading && <div className="material-placeholder"><p>Carregando material...</p></div>}{error && <div className="material-placeholder"><p>{error}</p></div>}{material && !loading && <article className="material-reader"><div className="material-reader-header"><span className="card-number">{material.dificuldade}</span><button className="secondary-button" onClick={downloadMarkdown}>Baixar Markdown</button></div><div className="markdown-content" dangerouslySetInnerHTML={{ __html: marked.parse(material.conteudo) }} /></article>}</section></div>;
@@ -250,7 +250,7 @@ function Materials() {
 function Quiz() {
   const [topic, setTopic] = useState('fundamentos');
   const [difficulty, setDifficulty] = useState('iniciante');
-  const [stage, setStage] = useState('config'); // config | quiz | resultado
+  const [stage, setStage] = useState('config');
   const [perguntas, setPerguntas] = useState([]);
   const [respostas, setRespostas] = useState({});
   const [resultado, setResultado] = useState(null);
@@ -261,8 +261,7 @@ function Quiz() {
   useEffect(() => { carregarPontuacao(); }, []);
 
   function carregarPontuacao() {
-    fetch('http://localhost:8080/api/quiz/pontuacao', { credentials: 'include' })
-      .then((response) => (response.ok ? response.json() : null))
+    requisitar('/api/quiz/pontuacao')
       .then(setPontuacao)
       .catch(() => {});
   }
@@ -271,10 +270,7 @@ function Quiz() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`http://localhost:8080/api/quiz/${topic}/${difficulty}`, { credentials: 'include' });
-      if (!response.ok) throw new Error('Não foi possível carregar o quiz.');
-      const data = await response.json();
-      setPerguntas(data);
+      setPerguntas(await requisitar(`/api/quiz/${topic}/${difficulty}`));
       setRespostas({});
       setResultado(null);
       setStage('quiz');
@@ -290,19 +286,10 @@ function Quiz() {
   }
 
   async function enviarRespostas() {
-    const texto = Object.entries(respostas).map(([id, letra]) => `${id}:${letra}`).join(',');
     setLoading(true);
     setError('');
     try {
-      const response = await fetch(`http://localhost:8080/api/quiz/${topic}/${difficulty}/corrigir`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ respostas: texto }),
-      });
-      if (!response.ok) throw new Error('Não foi possível corrigir o quiz.');
-      const data = await response.json();
-      setResultado(data);
+      setResultado(await requisitar(`/api/quiz/${topic}/${difficulty}/corrigir`, { metodo: 'POST', corpo: { respostas } }));
       setStage('resultado');
       carregarPontuacao();
     } catch (requestError) {
@@ -433,8 +420,8 @@ function Quiz() {
         <section className="quiz-history">
           <h3>Histórico de tentativas</h3>
           <div className="quiz-history-list">
-            {pontuacao.tentativas.map((tentativa, index) => (
-              <div className="quiz-history-item" key={index}>
+            {pontuacao.tentativas.map((tentativa) => (
+              <div className="quiz-history-item" key={tentativa.data}>
                 <span>{tentativa.topico} · {tentativa.dificuldade}</span>
                 <span>{tentativa.acertos}/{tentativa.total} acertos</span>
                 <span>+{tentativa.pontosGanhos} pts</span>

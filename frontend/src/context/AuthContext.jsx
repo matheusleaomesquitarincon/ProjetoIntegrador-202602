@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { definirAoExpirarSessao, limparToken, obterToken, requisitar, salvarToken } from '../api';
 
-const API = 'http://localhost:8080/api/auth';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
@@ -8,28 +8,30 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${API}/me`, { credentials: 'include' })
-      .then((response) => response.ok ? response.json() : null)
+    definirAoExpirarSessao(() => setUser(null));
+    if (!obterToken()) {
+      setLoading(false);
+      return;
+    }
+    requisitar('/api/auth/me')
       .then(setUser)
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
 
   async function login(email, senha) {
-    const response = await fetch(`${API}/login`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, senha }) });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.erro || 'Não foi possível entrar.');
-    setUser(data);
+    const { token } = await requisitar('/api/auth/login', { metodo: 'POST', corpo: { email, senha } });
+    salvarToken(token);
+    setUser(await requisitar('/api/auth/me'));
   }
 
   async function cadastrar(email, senha, confirmacao) {
-    const response = await fetch(`${API}/cadastro`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, senha, confirmacao }) });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.erro || 'Não foi possível criar a conta.');
+    await requisitar('/api/auth/cadastro', { metodo: 'POST', corpo: { email, senha, confirmacao } });
   }
 
   async function logout() {
-    await fetch(`${API}/logout`, { method: 'POST', credentials: 'include' });
+    await requisitar('/api/auth/logout', { metodo: 'POST' }).catch(() => {});
+    limparToken();
     setUser(null);
   }
 

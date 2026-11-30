@@ -151,7 +151,12 @@
     <string name="quiz_outro">Fazer outro quiz</string>
 
     <string name="perfil_barra">Meu perfil</string>
-    <string name="perfil_pontuacao">Pontuação total: %1$d pts</string>
-    <string name="perfil_carregando">Carregando seu perfil…</string>
+    <string name="perfil_conta">Conta do Java Studio</string>
+    <string name="perfil_modo_escuro">Modo escuro</string>
+    <string name="perfil_modo_escuro_texto">Escolha como o Java Studio aparece para você.</string>
     <string name="perfil_sair">Sair da conta</string>
+    <string name="perfil_sair_titulo">Sair da conta?</string>
+    <string name="perfil_sair_texto">Você precisará entrar novamente para ver suas anotações e seu progresso.</string>
+    <string name="perfil_sair_confirmar">Sair</string>
+    <string name="perfil_cancelar">Cancelar</string>
 </resources>

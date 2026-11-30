@@ -57,6 +57,8 @@ app/src/main/java/com/javastudio/app/
     ├── principal/            shell com top bar e navegação inferior (abas em fragments)
     ├── inicio/               aba Início
     ├── anotacoes/            lista de anotações e editor
+    ├── conteudo/             seletor de tópico e dificuldade (Materiais e Quiz)
     ├── materiais/            materiais em Markdown e download para a pasta Downloads
+    ├── quiz/                 seleção, perguntas, correção e histórico
     └── perfil/               perfil do usuário
 ```

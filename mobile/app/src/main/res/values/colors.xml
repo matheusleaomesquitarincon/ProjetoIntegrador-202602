@@ -3,6 +3,7 @@
     <color name="verde">#4F9C78</color>
     <color name="verde_botao">#3D8361</color>
     <color name="verde_botao_desabilitado">#9CC5B1</color>
+    <color name="verde_texto">#3D8361</color>
     <color name="tinta">#17372D</color>
     <color name="suave">#71877D</color>
     <color name="verde_claro">#DFF3E8</color>
@@ -10,6 +11,7 @@
     <color name="superficie">#FFFFFF</color>
     <color name="fundo">#F8FBF8</color>
     <color name="erro">#B5603F</color>
+    <color name="erro_claro">#F8ECE6</color>
     <color name="branco">#FFFFFF</color>
     <color name="codigo_fundo">#1B2A23</color>
     <color name="codigo_texto">#D7E6DD</color>

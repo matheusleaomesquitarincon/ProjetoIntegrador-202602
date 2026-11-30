@@ -45,7 +45,7 @@
             android:contentDescription="@string/topo_abrir_perfil"
             android:fontFamily="@font/manrope_extrabold"
             android:gravity="center"
-            android:textColor="@color/verde_botao"
+            android:textColor="@color/verde_texto"
             android:textSize="16sp" />
     </LinearLayout>
 

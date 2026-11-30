@@ -11,12 +11,12 @@ import com.javastudio.app.JavaStudioApp;
 import com.javastudio.app.R;
 import com.javastudio.app.databinding.ActivityPrincipalBinding;
 import com.javastudio.app.ui.BarrasDoSistema;
-import com.javastudio.app.ui.EmConstrucaoFragment;
 import com.javastudio.app.ui.TextoExibicao;
 import com.javastudio.app.ui.anotacoes.AnotacoesFragment;
 import com.javastudio.app.ui.inicio.InicioFragment;
 import com.javastudio.app.ui.materiais.MateriaisFragment;
 import com.javastudio.app.ui.perfil.PerfilActivity;
+import com.javastudio.app.ui.quiz.QuizFragment;
 
 public class PrincipalActivity extends AppCompatActivity implements NavegacaoPrincipal {
 
@@ -76,7 +76,7 @@ public class PrincipalActivity extends AppCompatActivity implements NavegacaoPri
             return new MateriaisFragment();
         }
         if (aba == R.id.aba_quiz) {
-            return EmConstrucaoFragment.criar(R.string.quiz_eyebrow, R.string.quiz_titulo);
+            return new QuizFragment();
         }
         return new InicioFragment();
     }
